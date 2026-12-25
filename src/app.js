@@ -14,6 +14,24 @@
     });
   }
 
+  /* ---- Hero Visual / Terminal Switcher ---- */
+  const showcaseTabs = Array.from(document.querySelectorAll('.showcase-tab'));
+  const paneVisual = document.getElementById('pane-visual');
+  const paneTerminal = document.getElementById('pane-terminal');
+
+  showcaseTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const view = tab.getAttribute('data-view');
+      showcaseTabs.forEach((t) => {
+        const isActive = t === tab;
+        t.classList.toggle('active', isActive);
+        t.setAttribute('aria-selected', String(isActive));
+      });
+      if (paneVisual) paneVisual.hidden = view !== 'visual';
+      if (paneTerminal) paneTerminal.hidden = view !== 'terminal';
+    });
+  });
+
   /* ---- Copy Command Button ---- */
   document.querySelectorAll('.copy-btn').forEach((btn) => {
     btn.addEventListener('click', async () => {
