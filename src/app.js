@@ -117,13 +117,13 @@
       tag: 'Edge & Ingress',
       chipClass: 'chip-cyan',
       id: 'layer/edge',
-      title: 'OCI Load Balancer & NGINX Ingress',
-      desc: "External traffic enters through an Oracle Cloud public load balancer targeting pinned NGINX Ingress NodePorts. cert-manager automatically provisions and renews Let's Encrypt TLS certificates for every *.karamjitbrar.com host.",
+      title: 'Namecheap DNS, OCI LB & NGINX Ingress',
+      desc: "External traffic resolves via Namecheap DNS into an Oracle Cloud public load balancer targeting pinned NGINX Ingress NodePorts. cert-manager automatically provisions and renews Let's Encrypt TLS certificates for every *.karamjitbrar.com host.",
       details: [
+        ['DNS Provider', 'Namecheap (*.karamjitbrar.com)'],
         ['Load Balancer', 'OCI Flexible LB (HTTP/HTTPS)'],
         ['Ingress Controller', 'ingress-nginx on workload=platform'],
-        ['Certificates', 'cert-manager + letsencrypt-prod'],
-        ['SSL Policy', 'Force HTTPS redirect enabled']
+        ['Certificates', 'cert-manager + letsencrypt-prod']
       ]
     },
     master: {
@@ -220,6 +220,31 @@
   topoButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       selectTopologyNode(btn.getAttribute('data-node'));
+    });
+  });
+
+  /* ---- Diagram Lightboxes ---- */
+  document.querySelectorAll('[data-lightbox-open]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const dialog = document.getElementById(btn.getAttribute('data-lightbox-open'));
+      if (dialog && typeof dialog.showModal === 'function') {
+        dialog.showModal();
+      }
+    });
+  });
+
+  document.querySelectorAll('[data-lightbox-close]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const dialog = document.getElementById(btn.getAttribute('data-lightbox-close'));
+      if (dialog && typeof dialog.close === 'function') {
+        dialog.close();
+      }
+    });
+  });
+
+  document.querySelectorAll('.lightbox-dialog').forEach((dialog) => {
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
     });
   });
 })();

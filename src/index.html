@@ -34,8 +34,8 @@
       </a>
 
       <nav class="nav" aria-label="Primary navigation">
+        <a href="#topology">Architecture</a>
         <a href="#launchpad">Launchpad</a>
-        <a href="#topology">Topology</a>
         <a href="#stack">Platform Stack</a>
         <a href="#gitops">GitOps Flow</a>
       </nav>
@@ -176,12 +176,141 @@ kiali-app     <span class="t-ok">Synced</span>        <span class="t-ok">Healthy
       </div>
     </section>
 
-    <!-- LAUNCHPAD -->
-    <section class="section" id="launchpad" aria-labelledby="launchpad-title">
+    <!-- ARCHITECTURE & INTERACTIVE TOPOLOGY -->
+    <section class="section" id="topology" aria-labelledby="topology-title">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow">01 / Service Directory</p>
+            <p class="eyebrow">01 / Architecture</p>
+            <h2 id="topology-title">Cluster Architecture &amp; Topology</h2>
+          </div>
+          <p class="section-sub">End-to-end traffic from Namecheap DNS through OCI Load Balancer into the k3s cluster, plus an interactive node inspector below.</p>
+        </div>
+
+        <figure class="arch-diagram-card">
+          <div class="arch-bar">
+            <div class="arch-bar-title">
+              <img src="assets/logos/kubernetes.svg" alt="" width="20" height="20">
+              <strong>K8 Cluster Architecture</strong>
+              <span class="arch-pill">Namecheap DNS &rarr; OCI LB &rarr; k3s</span>
+            </div>
+            <div class="arch-bar-actions">
+              <button type="button" class="copy-btn" data-lightbox-open="arch-lightbox" aria-label="Expand architecture diagram">Expand</button>
+              <a class="copy-btn" href="assets/images/k8-cluster-architecture.png" target="_blank" rel="noopener noreferrer">Full PNG ↗</a>
+            </div>
+          </div>
+          <button type="button" class="arch-img-btn" data-lightbox-open="arch-lightbox" aria-label="Click to view full-screen architecture diagram">
+            <img
+              src="assets/images/k8-cluster-architecture.png"
+              alt="Dark-mode architecture diagram of the Kubernetes cluster showing Users reaching k8s.karamjitbrar.com via Namecheap DNS and OCI Load Balancer into NGINX Ingress across Worker1, Master, and Worker2 with Argo CD, Istio, Prometheus, Grafana, Kiali, Bitwarden, Home, momo, and Weather pods"
+              class="arch-img"
+              width="5804"
+              height="3300"
+              loading="lazy"
+            >
+          </button>
+        </figure>
+
+        <dialog class="lightbox-dialog" id="arch-lightbox" aria-label="Full-size cluster architecture diagram">
+          <div class="lightbox-head">
+            <span>K8 Cluster Architecture (5804 &times; 3300)</span>
+            <button type="button" class="copy-btn" data-lightbox-close="arch-lightbox" aria-label="Close full-size diagram">Close &times;</button>
+          </div>
+          <img
+            src="assets/images/k8-cluster-architecture.png"
+            alt="Full-size K8 Cluster Architecture diagram"
+            class="lightbox-img"
+          >
+        </dialog>
+
+        <div class="topology-layout">
+          <div class="topology-diagram" role="region" aria-label="Cluster architecture diagram">
+            <button type="button" class="topo-layer active" data-node="edge">
+              <img class="topo-icon" src="assets/logos/nginx.svg" alt="" width="34" height="34">
+              <div class="topo-content">
+                <strong>OCI Public Load Balancer &rarr; NGINX Ingress</strong>
+                <small>TLS termination (Let's Encrypt via cert-manager) &middot; Pinned NodePorts</small>
+              </div>
+              <span class="topo-indicator" aria-hidden="true"></span>
+            </button>
+
+            <div class="topo-connector" aria-hidden="true">
+              <span>HTTPS 443 / Istio Mesh Routing</span>
+            </div>
+
+            <div class="topo-cluster-box">
+              <div class="topo-cluster-head">
+                <span class="cluster-head-brand">
+                  <img src="assets/logos/kubernetes.svg" alt="" width="18" height="18">
+                  k3s Cluster &middot; OCI ca-toronto-1
+                </span>
+                <span>VM.Standard.A1.Flex (ARM64)</span>
+              </div>
+
+              <div class="topo-nodes">
+                <button type="button" class="topo-node" data-node="master">
+                  <span class="topo-fd">FD-1</span>
+                  <strong>master</strong>
+                  <small>Control Plane</small>
+                  <span class="topo-spec">1 OCPU &middot; 6 GB</span>
+                </button>
+
+                <button type="button" class="topo-node" data-node="worker1">
+                  <span class="topo-fd">FD-2</span>
+                  <strong>worker1</strong>
+                  <small>workload=platform</small>
+                  <span class="topo-spec">2 OCPUs &middot; 10 GB</span>
+                </button>
+
+                <button type="button" class="topo-node" data-node="worker2">
+                  <span class="topo-fd">FD-3</span>
+                  <strong>worker2</strong>
+                  <small>workload=apps</small>
+                  <span class="topo-spec">1 OCPU &middot; 8 GB</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="topo-connector" aria-hidden="true">
+              <span>Pull-based Reconciliation &amp; Secrets Sync</span>
+            </div>
+
+            <button type="button" class="topo-layer" data-node="external">
+              <img class="topo-icon" src="assets/logos/github.svg" alt="" width="34" height="34">
+              <div class="topo-content">
+                <strong>GitHub (GHCR + Git) &amp; Bitwarden Secrets Manager</strong>
+                <small>Multi-arch container images &middot; Zero-secret-in-Git architecture</small>
+              </div>
+              <span class="topo-indicator" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <aside class="inspector-panel" id="topo-inspector" aria-live="polite">
+            <div class="inspector-head">
+              <span class="chip chip-cyan" id="inspector-tag">Edge &amp; Ingress</span>
+              <span class="inspector-id" id="inspector-id">layer/edge</span>
+            </div>
+            <h3 id="inspector-title">OCI Load Balancer &amp; NGINX Ingress</h3>
+            <p id="inspector-desc">
+              External traffic enters through an Oracle Cloud public load balancer targeting pinned NGINX Ingress NodePorts. cert-manager automatically provisions and renews Let's Encrypt TLS certificates for every *.karamjitbrar.com host.
+            </p>
+            <ul class="inspector-list" id="inspector-list">
+              <li><span>DNS Provider</span><strong>Namecheap (*.karamjitbrar.com)</strong></li>
+              <li><span>Load Balancer</span><strong>OCI Flexible LB (HTTP/HTTPS)</strong></li>
+              <li><span>Ingress Controller</span><strong>ingress-nginx on workload=platform</strong></li>
+              <li><span>Certificates</span><strong>cert-manager + letsencrypt-prod</strong></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAUNCHPAD -->
+    <section class="section section-alt" id="launchpad" aria-labelledby="launchpad-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">02 / Service Directory</p>
             <h2 id="launchpad-title">Cluster Launchpad</h2>
           </div>
           <div class="launchpad-controls">
@@ -354,99 +483,6 @@ kiali-app     <span class="t-ok">Synced</span>        <span class="t-ok">Healthy
       </div>
     </section>
 
-    <!-- INTERACTIVE TOPOLOGY -->
-    <section class="section section-alt" id="topology" aria-labelledby="topology-title">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">02 / Architecture</p>
-            <h2 id="topology-title">Interactive Cluster Topology</h2>
-          </div>
-          <p class="section-sub">Select any layer or node to inspect its role, placement affinity, and responsibilities.</p>
-        </div>
-
-        <div class="topology-layout">
-          <div class="topology-diagram" role="region" aria-label="Cluster architecture diagram">
-            <button type="button" class="topo-layer active" data-node="edge">
-              <img class="topo-icon" src="assets/logos/nginx.svg" alt="" width="34" height="34">
-              <div class="topo-content">
-                <strong>OCI Public Load Balancer &rarr; NGINX Ingress</strong>
-                <small>TLS termination (Let's Encrypt via cert-manager) &middot; Pinned NodePorts</small>
-              </div>
-              <span class="topo-indicator" aria-hidden="true"></span>
-            </button>
-
-            <div class="topo-connector" aria-hidden="true">
-              <span>HTTPS 443 / Istio Mesh Routing</span>
-            </div>
-
-            <div class="topo-cluster-box">
-              <div class="topo-cluster-head">
-                <span class="cluster-head-brand">
-                  <img src="assets/logos/kubernetes.svg" alt="" width="18" height="18">
-                  k3s Cluster &middot; OCI ca-toronto-1
-                </span>
-                <span>VM.Standard.A1.Flex (ARM64)</span>
-              </div>
-
-              <div class="topo-nodes">
-                <button type="button" class="topo-node" data-node="master">
-                  <span class="topo-fd">FD-1</span>
-                  <strong>master</strong>
-                  <small>Control Plane</small>
-                  <span class="topo-spec">1 OCPU &middot; 6 GB</span>
-                </button>
-
-                <button type="button" class="topo-node" data-node="worker1">
-                  <span class="topo-fd">FD-2</span>
-                  <strong>worker1</strong>
-                  <small>workload=platform</small>
-                  <span class="topo-spec">2 OCPUs &middot; 10 GB</span>
-                </button>
-
-                <button type="button" class="topo-node" data-node="worker2">
-                  <span class="topo-fd">FD-3</span>
-                  <strong>worker2</strong>
-                  <small>workload=apps</small>
-                  <span class="topo-spec">1 OCPU &middot; 8 GB</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="topo-connector" aria-hidden="true">
-              <span>Pull-based Reconciliation &amp; Secrets Sync</span>
-            </div>
-
-            <button type="button" class="topo-layer" data-node="external">
-              <img class="topo-icon" src="assets/logos/github.svg" alt="" width="34" height="34">
-              <div class="topo-content">
-                <strong>GitHub (GHCR + Git) &amp; Bitwarden Secrets Manager</strong>
-                <small>Multi-arch container images &middot; Zero-secret-in-Git architecture</small>
-              </div>
-              <span class="topo-indicator" aria-hidden="true"></span>
-            </button>
-          </div>
-
-          <aside class="inspector-panel" id="topo-inspector" aria-live="polite">
-            <div class="inspector-head">
-              <span class="chip chip-cyan" id="inspector-tag">Edge &amp; Ingress</span>
-              <span class="inspector-id" id="inspector-id">layer/edge</span>
-            </div>
-            <h3 id="inspector-title">OCI Load Balancer &amp; NGINX Ingress</h3>
-            <p id="inspector-desc">
-              External traffic enters through an Oracle Cloud public load balancer targeting pinned NGINX Ingress NodePorts. cert-manager automatically provisions and renews Let's Encrypt TLS certificates for every *.karamjitbrar.com host.
-            </p>
-            <ul class="inspector-list" id="inspector-list">
-              <li><span>Load Balancer</span><strong>OCI Flexible LB (HTTP/HTTPS)</strong></li>
-              <li><span>Ingress Controller</span><strong>ingress-nginx on workload=platform</strong></li>
-              <li><span>Certificates</span><strong>cert-manager + letsencrypt-prod</strong></li>
-              <li><span>SSL Policy</span><strong>Force HTTPS redirect enabled</strong></li>
-            </ul>
-          </aside>
-        </div>
-      </div>
-    </section>
-
     <!-- PLATFORM STACK -->
     <section class="section" id="stack" aria-labelledby="stack-title">
       <div class="container">
@@ -517,25 +553,41 @@ kiali-app     <span class="t-ok">Synced</span>        <span class="t-ok">Healthy
           <p class="section-sub">How this homepage and cluster apps ship automatically without manual <code>kubectl apply</code>.</p>
         </div>
 
-        <figure class="pipeline-banner">
-          <img
-            src="assets/images/gitops-mesh.png"
-            alt="3D architectural illustration showing git branch commits flowing through container build cubes into an interconnected hexagonal service mesh"
-            class="pipeline-art"
-            width="1408"
-            height="768"
-            loading="lazy"
-          >
-          <figcaption class="banner-caption">
-            <span><img src="assets/logos/github.svg" alt="" width="16" height="16"> Source Branch</span>
-            <span class="cap-arrow" aria-hidden="true">&rarr;</span>
-            <span><img src="assets/logos/docker.svg" alt="" width="16" height="16"> Multi-Arch Buildx &amp; GHCR</span>
-            <span class="cap-arrow" aria-hidden="true">&rarr;</span>
-            <span><img src="assets/logos/argocd.svg" alt="" width="16" height="16"> Argo CD Reconcile</span>
-            <span class="cap-arrow" aria-hidden="true">&rarr;</span>
-            <span><img src="assets/logos/istio.svg" alt="" width="16" height="16"> Live Mesh Pod</span>
-          </figcaption>
+        <figure class="arch-diagram-card">
+          <div class="arch-bar">
+            <div class="arch-bar-title">
+              <img src="assets/logos/argocd.svg" alt="" width="20" height="20">
+              <strong>Commit to Production &mdash; Delivery Flow</strong>
+              <span class="arch-pill">Code &rarr; Build &amp; Sync &rarr; Live</span>
+            </div>
+            <div class="arch-bar-actions">
+              <button type="button" class="copy-btn" data-lightbox-open="gitops-lightbox" aria-label="Expand delivery flow visual">Expand</button>
+              <a class="copy-btn" href="assets/images/commit-to-prod.svg" target="_blank" rel="noopener noreferrer">Full SVG ↗</a>
+            </div>
+          </div>
+          <button type="button" class="arch-img-btn" data-lightbox-open="gitops-lightbox" aria-label="Click to view full-screen Commit to Production visual">
+            <img
+              src="assets/images/commit-to-prod.svg"
+              alt="Artistic dark-mode delivery flow graphic showing Code branching smoothly into Build and GHCR Registry where k3s pulls the image, and Argo CD Reconcile syncing manifests, converging into OCI k3s Live applications"
+              class="arch-img"
+              width="1600"
+              height="740"
+              loading="lazy"
+            >
+          </button>
         </figure>
+
+        <dialog class="lightbox-dialog" id="gitops-lightbox" aria-label="Full-size Commit to Production visual">
+          <div class="lightbox-head">
+            <span>Commit to Production &mdash; Declarative Delivery Flow (Vector SVG)</span>
+            <button type="button" class="copy-btn" data-lightbox-close="gitops-lightbox" aria-label="Close full-size visual">Close &times;</button>
+          </div>
+          <img
+            src="assets/images/commit-to-prod.svg"
+            alt="Full-size Commit to Production delivery flow visual"
+            class="lightbox-img"
+          >
+        </dialog>
 
         <ol class="pipeline">
           <li class="pipeline-step">

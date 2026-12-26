@@ -834,6 +834,109 @@ kbd {
   color: var(--text-muted);
 }
 
+/* Architecture Diagram Showcase & Lightbox */
+.arch-diagram-card {
+  margin: 0 0 28px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  background: #0b1120;
+  box-shadow: var(--shadow);
+}
+
+.arch-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: rgba(15, 23, 42, 0.92);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  color: #e2e8f0;
+}
+
+.arch-bar-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+}
+
+.arch-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14);
+  color: #7dd3fc;
+}
+
+.arch-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.arch-img-btn {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  background: #0b1120;
+  cursor: zoom-in;
+}
+
+.arch-img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  transition: transform 0.2s ease;
+}
+
+.arch-img-btn:hover .arch-img {
+  transform: scale(1.005);
+}
+
+.lightbox-dialog {
+  width: min(94vw, 1500px);
+  max-height: 92vh;
+  padding: 0;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: var(--radius-lg);
+  background: #0b1120;
+  color: #f1f5f9;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.75);
+  overflow: hidden;
+}
+
+.lightbox-dialog::backdrop {
+  background: rgba(2, 6, 23, 0.82);
+  backdrop-filter: blur(6px);
+}
+
+.lightbox-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: rgba(15, 23, 42, 0.96);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+.lightbox-img {
+  width: 100%;
+  max-height: calc(92vh - 54px);
+  object-fit: contain;
+  padding: 12px;
+  background: #0b1120;
+}
+
 /* Interactive Topology */
 .topology-layout {
   display: grid;
