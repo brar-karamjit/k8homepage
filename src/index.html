@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Karamjit Brar's GitOps-driven k3s Kubernetes cluster on Oracle Cloud — services, architecture, observability, and delivery pipelines.">
-  <meta name="theme-color" content="#070b14">
+  <meta name="theme-color" content="#0b0b0d" id="meta-theme-color">
   <link rel="icon" type="image/svg+xml" href="assets/brand-logo.svg">
-  <title>k8s.karamjitbrar.com — Cluster Home</title>
+  <title>k8s.karamjitbrar.com — Cluster Command Center</title>
   <link rel="stylesheet" href="styles.css">
   <script>
     (function () {
@@ -15,17 +15,21 @@
         var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
         var theme = saved || (prefersLight ? 'light' : 'dark');
         document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.getElementById('meta-theme-color');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#f7f6f2' : '#0b0b0d');
       } catch (e) {}
     })();
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="sr-only" id="live-announcer" role="status" aria-live="polite" aria-atomic="true"></div>
+
   <div class="bg-grid" aria-hidden="true"></div>
-  <div class="bg-glow" aria-hidden="true"></div>
 
   <header class="topbar">
     <div class="container topbar-inner">
-      <a class="brand" href="#top" aria-label="Cluster homepage top">
+      <a class="brand" href="#main-content">
         <img class="brand-logo" src="assets/brand-logo.svg" alt="" width="36" height="36">
         <span class="brand-text">
           <strong>k8s.karamjitbrar.com</strong>
@@ -34,50 +38,92 @@
       </a>
 
       <nav class="nav" aria-label="Primary navigation">
-        <a href="#topology">Architecture</a>
         <a href="#launchpad">Launchpad</a>
+        <a href="#topology">Architecture</a>
         <a href="#stack">Platform Stack</a>
         <a href="#gitops">GitOps Flow</a>
       </nav>
 
       <div class="topbar-actions">
-        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle light or dark theme" title="Toggle theme">
-          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle"
+          aria-label="Switch to light theme"
+          title="Switch theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4" />
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
           </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
           </svg>
         </button>
-        <a class="btn-outline" href="https://karamjitbrar.com" target="_blank" rel="noopener noreferrer">
-          Portfolio <span aria-hidden="true">↗</span>
+
+        <a class="btn-outline topbar-portfolio" href="https://karamjitbrar.com" target="_blank" rel="noopener noreferrer">
+          Portfolio <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in new tab)</span>
         </a>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Open navigation menu"
+        >
+          <svg class="icon-menu" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6l-12 12" />
+          </svg>
+        </button>
       </div>
     </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#launchpad">Launchpad</a>
+        <a href="#topology">Architecture</a>
+        <a href="#stack">Platform Stack</a>
+        <a href="#gitops">GitOps Flow</a>
+        <a href="https://karamjitbrar.com" target="_blank" rel="noopener noreferrer">
+          Portfolio <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in new tab)</span>
+        </a>
+      </div>
+    </nav>
   </header>
 
-  <main id="top">
+  <main id="main-content" tabindex="-1">
     <!-- HERO -->
-    <section class="hero">
+    <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
           <div class="status-pill">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            <span>ca-toronto-1 &middot; ARM64 Ampere &middot; Argo CD Reconciled</span>
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="status-state">Operational</span>
+            <span class="status-sep" aria-hidden="true">&middot;</span>
+            <span>ca-toronto-1 &middot; ARM64 &middot; Argo CD</span>
           </div>
-          <h1>Kubernetes Homelab <span class="gradient-text">Command Center</span></h1>
+
+          <h1 id="hero-title">
+            Kubernetes Homelab <span class="title-accent">Command Center</span>
+          </h1>
+
           <p class="hero-lead">
-            A self-hosted, Terraform-provisioned k3s cluster running on Oracle Cloud.
-            Applications are built via GitHub Actions into multi-arch GHCR containers and reconciled automatically through Argo CD, Istio, and External Secrets.
+            A self-hosted, Terraform-provisioned k3s cluster on Oracle Cloud.
+            Applications ship via GitHub Actions as multi-arch GHCR images and reconcile automatically with Argo CD, Istio, and External Secrets.
           </p>
+
           <div class="hero-cta">
             <a class="btn-primary" href="#launchpad">
               Open Service Launchpad
-              <span aria-hidden="true">↓</span>
+              <span aria-hidden="true">&#8595;</span>
             </a>
             <a class="btn-secondary" href="https://github.com/brar-karamjit/devops_tools" target="_blank" rel="noopener noreferrer">
-              Inspect GitOps Repo <span aria-hidden="true">↗</span>
+              Inspect GitOps Repo <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in new tab)</span>
             </a>
           </div>
 
@@ -88,51 +134,89 @@
             </div>
             <div class="metric-item">
               <dt>Compute</dt>
-              <dd>4 OCPUs <small>ARM64</small></dd>
+              <dd>4 OCPUs <small>ARM64 Ampere</small></dd>
             </div>
             <div class="metric-item">
               <dt>Memory</dt>
-              <dd>24 GB <small>A1.Flex</small></dd>
+              <dd>24 GB <small>VM.A1.Flex</small></dd>
             </div>
             <div class="metric-item">
               <dt>Delivery</dt>
-              <dd>GitOps <small>Self-heal</small></dd>
+              <dd>GitOps <small>Prune &amp; self-heal</small></dd>
             </div>
           </dl>
         </div>
 
         <aside class="hero-showcase" aria-label="Cluster visual and terminal preview">
           <div class="showcase-bar">
-            <div class="terminal-dots" aria-hidden="true">
-              <span></span><span></span><span></span>
+            <div class="showcase-tabs" role="tablist" aria-label="Cluster preview mode">
+              <button
+                type="button"
+                class="showcase-tab active"
+                id="tab-visual"
+                data-view="visual"
+                role="tab"
+                aria-selected="true"
+                aria-controls="panel-visual"
+                tabindex="0"
+              >
+                Cluster View
+              </button>
+              <button
+                type="button"
+                class="showcase-tab"
+                id="tab-terminal"
+                data-view="terminal"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-terminal"
+                tabindex="-1"
+              >
+                kubectl
+              </button>
             </div>
-            <div class="showcase-tabs" role="tablist" aria-label="Hero preview mode">
-              <button type="button" class="showcase-tab active" data-view="visual" role="tab" aria-selected="true">Cluster View</button>
-              <button type="button" class="showcase-tab" data-view="terminal" role="tab" aria-selected="false">kubectl</button>
-            </div>
-            <button type="button" class="copy-btn" data-copy="kubectl get nodes -L workload && kubectl get applications -n argocd" title="Copy kubectl command">
+
+            <button
+              type="button"
+              class="action-chip"
+              data-copy="kubectl get nodes -L workload && kubectl get applications -n argocd"
+              data-copy-label="kubectl command"
+            >
               Copy CLI
             </button>
           </div>
 
-          <div class="showcase-pane" id="pane-visual">
+          <div
+            class="showcase-pane"
+            id="panel-visual"
+            role="tabpanel"
+            aria-labelledby="tab-visual"
+            tabindex="0"
+          >
             <figure class="hero-art-wrap">
               <img
                 src="assets/images/cluster-hero.png"
-                alt="3D isometric illustration of the three-node k3s Kubernetes cluster with a glowing load-balancer gateway connected to the control plane and two worker nodes"
+                alt="Isometric illustration of the three-node k3s Kubernetes cluster showing a central load-balancer gateway connected to the master control plane and two worker nodes"
                 class="hero-art"
                 width="1408"
                 height="768"
               >
               <figcaption class="art-legend">
-                <span class="legend-pill"><span class="dot dot-cyan"></span>master &middot; control-plane</span>
-                <span class="legend-pill"><span class="dot dot-sky"></span>worker1 &middot; platform</span>
-                <span class="legend-pill"><span class="dot dot-emerald"></span>worker2 &middot; apps</span>
+                <span class="legend-pill"><span class="dot dot-primary" aria-hidden="true"></span>master &middot; control-plane</span>
+                <span class="legend-pill"><span class="dot dot-info" aria-hidden="true"></span>worker1 &middot; platform</span>
+                <span class="legend-pill"><span class="dot dot-success" aria-hidden="true"></span>worker2 &middot; apps</span>
               </figcaption>
             </figure>
           </div>
 
-          <div class="showcase-pane" id="pane-terminal" hidden>
+          <div
+            class="showcase-pane"
+            id="panel-terminal"
+            role="tabpanel"
+            aria-labelledby="tab-terminal"
+            tabindex="0"
+            hidden
+          >
             <div class="terminal-body">
               <pre><code><span class="t-prompt">$</span> kubectl get nodes -L workload
 <span class="t-dim">NAME      STATUS   ROLES           ARCH    WORKLOAD</span>
@@ -150,7 +234,7 @@ kiali-app     <span class="t-ok">Synced</span>        <span class="t-ok">Healthy
           </div>
 
           <div class="terminal-foot">
-            <span>Image: <code>ghcr.io/brar-karamjit/k8homepage:latest</code></span>
+            <span class="terminal-image">Image: <code>ghcr.io/brar-karamjit/k8homepage:latest</code></span>
             <span class="badge-mono">nginx:alpine</span>
           </div>
         </aside>
@@ -159,19 +243,336 @@ kiali-app     <span class="t-ok">Synced</span>        <span class="t-ok">Healthy
       <!-- Tech Logo Ribbon -->
       <div class="container">
         <div class="tech-ribbon" aria-label="Technologies powering this cluster">
-          <span class="ribbon-label">Powered by</span>
-          <ul class="ribbon-list">
-            <li><img src="assets/logos/oci.svg" alt="" width="22" height="22"><span>Oracle Cloud</span></li>
-            <li><img src="assets/logos/terraform.svg" alt="" width="22" height="22"><span>Terraform</span></li>
-            <li><img src="assets/logos/kubernetes.svg" alt="" width="22" height="22"><span>k3s</span></li>
-            <li><img src="assets/logos/nginx.svg" alt="" width="22" height="22"><span>NGINX</span></li>
-            <li><img src="assets/logos/certmanager.svg" alt="" width="22" height="22"><span>cert-manager</span></li>
-            <li><img src="assets/logos/istio.svg" alt="" width="22" height="22"><span>Istio</span></li>
-            <li><img src="assets/logos/argocd.svg" alt="" width="22" height="22"><span>Argo CD</span></li>
-            <li><img src="assets/logos/prometheus.svg" alt="" width="22" height="22"><span>Prometheus</span></li>
-            <li><img src="assets/logos/grafana.svg" alt="" width="22" height="22"><span>Grafana</span></li>
-            <li><img src="assets/logos/bitwarden.svg" alt="" width="22" height="22"><span>Bitwarden ESO</span></li>
+          <span class="ribbon-label">Stack</span>
+          <ul class="ribbon-list" role="list">
+            <li><img src="assets/logos/oci.svg" alt="" width="20" height="20"><span>Oracle Cloud</span></li>
+            <li><img src="assets/logos/terraform.svg" alt="" width="20" height="20"><span>Terraform</span></li>
+            <li><img src="assets/logos/kubernetes.svg" alt="" width="20" height="20"><span>k3s</span></li>
+            <li><img src="assets/logos/nginx.svg" alt="" width="20" height="20"><span>NGINX</span></li>
+            <li><img src="assets/logos/certmanager.svg" alt="" width="20" height="20"><span>cert-manager</span></li>
+            <li><img src="assets/logos/istio.svg" alt="" width="20" height="20"><span>Istio</span></li>
+            <li><img src="assets/logos/argocd.svg" alt="" width="20" height="20"><span>Argo CD</span></li>
+            <li><img src="assets/logos/prometheus.svg" alt="" width="20" height="20"><span>Prometheus</span></li>
+            <li><img src="assets/logos/grafana.svg" alt="" width="20" height="20"><span>Grafana</span></li>
+            <li><img src="assets/logos/bitwarden.svg" alt="" width="20" height="20"><span>Bitwarden ESO</span></li>
           </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAUNCHPAD -->
+    <section class="section section-alt" id="launchpad" aria-labelledby="launchpad-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">01 / Service Directory</p>
+            <h2 id="launchpad-title">Cluster Launchpad</h2>
+            <p class="section-meta" id="launchpad-count" role="status" aria-live="polite">Showing 9 of 9 entries</p>
+          </div>
+
+          <div class="launchpad-controls">
+            <div class="search-wrap">
+              <label for="service-search" class="sr-only">Filter services and repositories</label>
+              <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.5-3.5" />
+              </svg>
+              <input
+                type="search"
+                id="service-search"
+                placeholder="Filter services..."
+                autocomplete="off"
+              >
+              <kbd class="search-kbd" id="search-kbd" aria-hidden="true">/</kbd>
+              <button type="button" class="search-clear" id="search-clear" aria-label="Clear search" hidden>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6l-12 12" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="filter-group" role="group" aria-label="Filter services by category">
+              <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">
+                All <span class="filter-count">9</span>
+              </button>
+              <button type="button" class="filter-btn" data-filter="app" aria-pressed="false">
+                Apps <span class="filter-count">3</span>
+              </button>
+              <button type="button" class="filter-btn" data-filter="platform" aria-pressed="false">
+                Platform <span class="filter-count">4</span>
+              </button>
+              <button type="button" class="filter-btn" data-filter="repo" aria-pressed="false">
+                Repos <span class="filter-count">2</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <ul class="card-grid" id="service-grid" role="list">
+          <!-- Apps -->
+          <li class="service-card" data-category="app" data-keywords="moment in motion momo django app sqlite gemini weather">
+            <div class="card-top">
+              <div class="card-brand">
+                <img class="service-logo" src="assets/logos/momo.svg" alt="" width="40" height="40">
+                <span class="chip chip-success">App &middot; Django</span>
+              </div>
+              <span class="ext-arrow" aria-hidden="true">&#8599;</span>
+            </div>
+            <h3>
+              <a class="card-link" href="https://momo.karamjitbrar.com" target="_blank" rel="noopener noreferrer">
+                Moment in Motion<span class="sr-only"> (opens in new tab)</span>
+              </a>
+            </h3>
+            <p>Full-stack Django application deployed on <code>workload=apps</code>, calling the in-mesh Weather microservice with secrets synced via Bitwarden ESO.</p>
+            <div class="card-meta">
+              <span class="meta-ns">ns: <code>momo</code></span>
+              <button
+                type="button"
+                class="host-copy-btn"
+                data-copy="https://momo.karamjitbrar.com"
+                data-copy-label="Moment in Motion URL"
+                aria-label="Copy URL momo.karamjitbrar.com"
+              >
+                <span>momo.karamjitbrar.com</span>
+              </button>
+            </div>
+          </li>
+
+          <li class="service-card" data-category="app" data-keywords="weather service flask microservice api mesh">
+            <div class="card-top">
+              <div class="card-brand">
+                <img class="service-logo" src="assets/logos/weather.svg" alt="" width="40" height="40">
+                <span class="chip chip-success">Service &middot; Flask</span>
+              </div>
+              <span class="ext-arrow" aria-hidden="true">&#8599;</span>
+            </div>
+            <h3>
+              <a class="card-link" href="https://weather.karamjitbrar.com" target="_blank" rel="noopener noreferrer">
+                Weather Microservice<span class="sr-only"> (opens in new tab)</span>
+              </a>
+            </h3>
+            <p>Lightweight Flask service consumed internally by Moment in Motion over cluster DNS to exercise Istio service-to-service observability.</p>
+            <div class="card-meta">
+              <span class="meta-ns">ns: <code>weather</code></span>
+              <button
+                type="button"
+                class="host-copy-btn"
+                data-copy="https://weather.karamjitbrar.com"
+                data-copy-label="Weather Microservice URL"
+                aria-label="Copy URL weather.karamjitbrar.com"
+              >
+                <span>weather.karamjitbrar.com</span>
+              </button>
+            </div>
+          </li>
+
+          <li class="service-card" data-category="app" data-keywords="home k8homepage cluster homepage nginx static">
+            <div class="card-top">
+              <div class="card-brand">
+                <img class="service-logo" src="assets/brand-logo.svg" alt="" width="40" height="40">
+                <span class="chip chip-success">App &middot; NGINX</span>
+              </div>
+              <span class="ext-arrow" aria-hidden="true">&#8599;</span>
+            </div>
+            <h3>
+              <a class="card-link" href="https://github.com/brar-karamjit/k8homepage" target="_blank" rel="noopener noreferrer">
+                Cluster Homepage<span class="sr-only"> (opens in new tab)</span>
+              </a>
+            </h3>
+            <p>This landing page — packaged as a multi-arch <code>nginx:alpine</code> container in GHCR and auto-deployed by Argo CD into the <code>home</code> namespace.</p>
+            <div class="card-meta">
+              <span class="meta-ns">ns: <code>home</code></span>
+              <button
+                type="button"
+                class="host-copy-btn"
+                data-copy="https://k8s.karamjitbrar.com"
+                data-copy-label="Cluster Homepage URL"
+                aria-label="Copy URL k8s.karamjitbrar.com"
+              >
+                <span>k8s.karamjitbrar.com</span>
+              </button>
+            </div>
+          </li>
+
+          <!-- Platform Tools -->
+          <li class="service-card" data-category="platform" data-keywords="argocd argo cd gitops continuous delivery applicationset">
+            <div class="card-top">
+              <div class="card-brand">
+                <img class="service-logo" src="assets/logos/argocd.svg" alt="" width="40" height="40">
+                <span class="chip chip-primary">Platform &middot; GitOps</span>
+              </div>
+              <span class="ext-arrow" aria-hidden="true">&#8599;</span>
+            </div>
+            <h3>
+              <a class="card-link" href="https://argocd.karamjitbrar.com" target="_blank" rel="noopener noreferrer">
+                Argo CD<span class="sr-only"> (opens in new tab)</span>
+              </a>
+            </h3>
+            <p>Declarative GitOps controller running an <code>ApplicationSet</code> that discovers every folder under <code>argocd-apps/*</code> with prune and self-heal enabled.</p>
+            <div class="card-meta">
+              <span class="meta-ns">ns: <code>argocd</code></span>
+              <button
+                type="button"
+                class="host-copy-btn"
+                data-copy="https://argocd.karamjitbrar.com"
+                data-copy-label="Argo CD URL"
+                aria-label="Copy URL argocd.karamjitbrar.com"
+              >
+                <span>argocd.karamjitbrar.com</span>
+              </button>
+            </div>
+          </li>
+
+          <li class="service-card" data-category="platform" data-keywords="grafana prometheus monitoring metrics dashboards observability">
+            <div class="card-top">
+              <div class="card-brand">
+                <img class="service-logo" src="assets/logos/grafana.svg" alt="" width="40" height="40">
+                <span class="chip chip-primary">Platform &middot; Metrics</span>
+              </div>
+              <span class="ext-arrow" aria-hidden="true">&#8599;</span>
+            </div>
+            <h3>
+              <a class="card-link" href="https://grafana.karamjitbrar.com" target="_blank" rel="noopener noreferrer">
+                Grafana<span class="sr-only"> (opens in new tab)</span>
+              </a>
+            </h3>
+            <p>Cluster, node, workload, and Istio telemetry dashboards powered by <code>kube-prometheus-stack</code> on the dedicated platform worker.</p>
+            <div class="card-meta">
+              <span class="meta-ns">ns: <code>monitor</code></span>
+              <button
+                type="button"
+                class="host-copy-btn"
+                data-copy="https://grafana.karamjitbrar.com"
+                data-copy-label="Grafana URL"
+                aria-label="Copy URL grafana.karamjitbrar.com"
+              >
+                <span>grafana.karamjitbrar.com</span>
+              </button>
+            </div>
+          </li>
+
+          <li class="service-card" data-category="platform" data-keywords="kiali istio service mesh graph traffic telemetry">
+            <div class="card-top">
+              <div class="card-brand">
+                <img class="service-logo" src="assets/logos/kiali.svg" alt="" width="40" height="40">
+                <span class="chip chip-primary">Platform &middot; Mesh</span>
+              </div>
+              <span class="ext-arrow" aria-hidden="true">&#8599;</span>
+            </div>
+            <h3>
+              <a class="card-link" href="https://kiali.karamjitbrar.com" target="_blank" rel="noopener noreferrer">
+                Kiali<span class="sr-only"> (opens in new tab)</span>
+              </a>
+            </h3>
+            <p>Real-time Istio service mesh topology, mTLS status, and request traffic graphs secured with NGINX basic-auth synced from Bitwarden.</p>
+            <div class="card-meta">
+              <span class="meta-ns">ns: <code>kiali</code></span>
+              <button
+                type="button"
+                class="host-copy-btn"
+                data-copy="https://kiali.karamjitbrar.com"
+                data-copy-label="Kiali URL"
+                aria-label="Copy URL kiali.karamjitbrar.com"
+              >
+                <span>kiali.karamjitbrar.com</span>
+              </button>
+            </div>
+          </li>
+
+          <li class="service-card" data-category="platform" data-keywords="headlamp kubernetes dashboard ui pods cluster">
+            <div class="card-top">
+              <div class="card-brand">
+                <img class="service-logo" src="assets/logos/headlamp.svg" alt="" width="40" height="40">
+                <span class="chip chip-primary">Platform &middot; Cluster UI</span>
+              </div>
+              <span class="ext-arrow" aria-hidden="true">&#8599;</span>
+            </div>
+            <h3>
+              <a class="card-link" href="https://headlamp.karamjitbrar.com" target="_blank" rel="noopener noreferrer">
+                Headlamp<span class="sr-only"> (opens in new tab)</span>
+              </a>
+            </h3>
+            <p>Modern Kubernetes web UI for inspecting pods, events, namespaces, CRDs, and resource utilization across the cluster.</p>
+            <div class="card-meta">
+              <span class="meta-ns meta-restricted">Auth required</span>
+              <button
+                type="button"
+                class="host-copy-btn"
+                data-copy="https://headlamp.karamjitbrar.com"
+                data-copy-label="Headlamp URL"
+                aria-label="Copy URL headlamp.karamjitbrar.com"
+              >
+                <span>headlamp.karamjitbrar.com</span>
+              </button>
+            </div>
+          </li>
+
+          <!-- Repositories -->
+          <li class="service-card" data-category="repo" data-keywords="devops_tools kubernetes manifests helm argocd gitops repo">
+            <div class="card-top">
+              <div class="card-brand">
+                <img class="service-logo" src="assets/logos/github.svg" alt="" width="40" height="40">
+                <span class="chip chip-warning">Repo &middot; GitOps</span>
+              </div>
+              <span class="ext-arrow" aria-hidden="true">&#8599;</span>
+            </div>
+            <h3>
+              <a class="card-link" href="https://github.com/brar-karamjit/devops_tools" target="_blank" rel="noopener noreferrer">
+                devops_tools<span class="sr-only"> (opens in new tab)</span>
+              </a>
+            </h3>
+            <p>Source of truth for Helm values, cert-manager, External Secrets, Istio, monitoring, and all <code>argocd-apps/*</code> manifests.</p>
+            <div class="card-meta">
+              <span class="meta-ns">GitHub</span>
+              <button
+                type="button"
+                class="host-copy-btn"
+                data-copy="https://github.com/brar-karamjit/devops_tools"
+                data-copy-label="devops_tools repository URL"
+                aria-label="Copy repository URL brar-karamjit/devops_tools"
+              >
+                <span>brar-karamjit/devops_tools</span>
+              </button>
+            </div>
+          </li>
+
+          <li class="service-card" data-category="repo" data-keywords="oracle-infra terraform oci cloud vcn load balancer compute repo">
+            <div class="card-top">
+              <div class="card-brand">
+                <img class="service-logo" src="assets/logos/terraform.svg" alt="" width="40" height="40">
+                <span class="chip chip-warning">Repo &middot; Terraform</span>
+              </div>
+              <span class="ext-arrow" aria-hidden="true">&#8599;</span>
+            </div>
+            <h3>
+              <a class="card-link" href="https://github.com/brar-karamjit/oracle-infra" target="_blank" rel="noopener noreferrer">
+                oracle-infra<span class="sr-only"> (opens in new tab)</span>
+              </a>
+            </h3>
+            <p>Terraform IaC provisioning the OCI VCN, public load balancer, and 3 Ampere A1.Flex nodes with automated k3s cloud-init bootstrap.</p>
+            <div class="card-meta">
+              <span class="meta-ns">GitHub</span>
+              <button
+                type="button"
+                class="host-copy-btn"
+                data-copy="https://github.com/brar-karamjit/oracle-infra"
+                data-copy-label="oracle-infra repository URL"
+                aria-label="Copy repository URL brar-karamjit/oracle-infra"
+              >
+                <span>brar-karamjit/oracle-infra</span>
+              </button>
+            </div>
+          </li>
+        </ul>
+
+        <div class="empty-state" id="empty-state" role="status" hidden>
+          <svg class="empty-icon" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5M8.5 11h5" stroke-linecap="round" />
+          </svg>
+          <h3>No matching services</h3>
+          <p id="empty-state-msg">No entries match your current filter.</p>
+          <button type="button" class="btn-secondary" id="reset-filters">Reset filters</button>
         </div>
       </div>
     </section>
@@ -181,29 +582,31 @@ kiali-app     <span class="t-ok">Synced</span>        <span class="t-ok">Healthy
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow">01 / Architecture</p>
+            <p class="eyebrow">02 / Architecture</p>
             <h2 id="topology-title">Cluster Architecture &amp; Topology</h2>
           </div>
-          <p class="section-sub">End-to-end traffic from Namecheap DNS through OCI Load Balancer into the k3s cluster, plus an interactive node inspector below.</p>
+          <p class="section-sub">Traffic flows from Namecheap DNS through the OCI Load Balancer into the k3s cluster. Select any layer or node below to inspect its configuration.</p>
         </div>
 
-        <figure class="arch-diagram-card">
-          <div class="arch-bar">
-            <div class="arch-bar-title">
+        <figure class="media-card">
+          <div class="media-bar">
+            <div class="media-bar-title">
               <img src="assets/logos/kubernetes.svg" alt="" width="20" height="20">
               <strong>K8 Cluster Architecture</strong>
-              <span class="arch-pill">Namecheap DNS &rarr; OCI LB &rarr; k3s</span>
+              <span class="media-pill">Namecheap DNS &rarr; OCI LB &rarr; k3s</span>
             </div>
-            <div class="arch-bar-actions">
-              <button type="button" class="copy-btn" data-lightbox-open="arch-lightbox" aria-label="Expand architecture diagram">Expand</button>
-              <a class="copy-btn" href="assets/images/k8-cluster-architecture.png" target="_blank" rel="noopener noreferrer">Full PNG ↗</a>
+            <div class="media-bar-actions">
+              <button type="button" class="action-chip" data-lightbox-open="arch-lightbox">Expand</button>
+              <a class="action-chip" href="assets/images/k8-cluster-architecture.png" target="_blank" rel="noopener noreferrer">
+                Full PNG <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in new tab)</span>
+              </a>
             </div>
           </div>
-          <button type="button" class="arch-img-btn" data-lightbox-open="arch-lightbox" aria-label="Click to view full-screen architecture diagram">
+          <button type="button" class="media-img-btn" data-lightbox-open="arch-lightbox" aria-label="Expand full-screen cluster architecture diagram">
             <img
               src="assets/images/k8-cluster-architecture.png"
-              alt="Dark-mode architecture diagram of the Kubernetes cluster showing Users reaching k8s.karamjitbrar.com via Namecheap DNS and OCI Load Balancer into NGINX Ingress across Worker1, Master, and Worker2 with Argo CD, Istio, Prometheus, Grafana, Kiali, Bitwarden, Home, momo, and Weather pods"
-              class="arch-img"
+              alt="Architecture diagram of the Kubernetes cluster showing Users reaching k8s.karamjitbrar.com via Namecheap DNS and OCI Load Balancer into NGINX Ingress across Worker1, Master, and Worker2 with Argo CD, Istio, Prometheus, Grafana, Kiali, Bitwarden, Home, momo, and Weather pods"
+              class="media-img"
               width="5804"
               height="3300"
               loading="lazy"
@@ -211,27 +614,29 @@ kiali-app     <span class="t-ok">Synced</span>        <span class="t-ok">Healthy
           </button>
         </figure>
 
-        <dialog class="lightbox-dialog" id="arch-lightbox" aria-label="Full-size cluster architecture diagram">
+        <dialog class="lightbox-dialog" id="arch-lightbox" aria-modal="true" aria-labelledby="arch-lightbox-title">
           <div class="lightbox-head">
-            <span>K8 Cluster Architecture (5804 &times; 3300)</span>
-            <button type="button" class="copy-btn" data-lightbox-close="arch-lightbox" aria-label="Close full-size diagram">Close &times;</button>
+            <h2 class="lightbox-title" id="arch-lightbox-title">K8 Cluster Architecture (5804 &times; 3300)</h2>
+            <button type="button" class="action-chip" data-lightbox-close="arch-lightbox" aria-label="Close architecture diagram">Close &times;</button>
           </div>
-          <img
-            src="assets/images/k8-cluster-architecture.png"
-            alt="Full-size K8 Cluster Architecture diagram"
-            class="lightbox-img"
-          >
+          <div class="lightbox-body">
+            <img
+              src="assets/images/k8-cluster-architecture.png"
+              alt="Full-size K8 Cluster Architecture diagram"
+              class="lightbox-img"
+            >
+          </div>
         </dialog>
 
         <div class="topology-layout">
-          <div class="topology-diagram" role="region" aria-label="Cluster architecture diagram">
-            <button type="button" class="topo-layer active" data-node="edge">
+          <div class="topology-diagram" role="group" aria-label="Interactive cluster layers and nodes">
+            <button type="button" class="topo-layer active" data-node="edge" aria-pressed="true">
               <img class="topo-icon" src="assets/logos/nginx.svg" alt="" width="34" height="34">
               <div class="topo-content">
                 <strong>OCI Public Load Balancer &rarr; NGINX Ingress</strong>
                 <small>TLS termination (Let's Encrypt via cert-manager) &middot; Pinned NodePorts</small>
               </div>
-              <span class="topo-indicator" aria-hidden="true"></span>
+              <span class="topo-state" aria-hidden="true">Selected</span>
             </button>
 
             <div class="topo-connector" aria-hidden="true">
@@ -248,21 +653,21 @@ kiali-app     <span class="t-ok">Synced</span>        <span class="t-ok">Healthy
               </div>
 
               <div class="topo-nodes">
-                <button type="button" class="topo-node" data-node="master">
+                <button type="button" class="topo-node" data-node="master" aria-pressed="false">
                   <span class="topo-fd">FD-1</span>
                   <strong>master</strong>
                   <small>Control Plane</small>
                   <span class="topo-spec">1 OCPU &middot; 6 GB</span>
                 </button>
 
-                <button type="button" class="topo-node" data-node="worker1">
+                <button type="button" class="topo-node" data-node="worker1" aria-pressed="false">
                   <span class="topo-fd">FD-2</span>
                   <strong>worker1</strong>
                   <small>workload=platform</small>
                   <span class="topo-spec">2 OCPUs &middot; 10 GB</span>
                 </button>
 
-                <button type="button" class="topo-node" data-node="worker2">
+                <button type="button" class="topo-node" data-node="worker2" aria-pressed="false">
                   <span class="topo-fd">FD-3</span>
                   <strong>worker2</strong>
                   <small>workload=apps</small>
@@ -275,265 +680,102 @@ kiali-app     <span class="t-ok">Synced</span>        <span class="t-ok">Healthy
               <span>Pull-based Reconciliation &amp; Secrets Sync</span>
             </div>
 
-            <button type="button" class="topo-layer" data-node="external">
+            <button type="button" class="topo-layer" data-node="external" aria-pressed="false">
               <img class="topo-icon" src="assets/logos/github.svg" alt="" width="34" height="34">
               <div class="topo-content">
                 <strong>GitHub (GHCR + Git) &amp; Bitwarden Secrets Manager</strong>
                 <small>Multi-arch container images &middot; Zero-secret-in-Git architecture</small>
               </div>
-              <span class="topo-indicator" aria-hidden="true"></span>
+              <span class="topo-state" aria-hidden="true">Inspect</span>
             </button>
           </div>
 
-          <aside class="inspector-panel" id="topo-inspector" aria-live="polite">
+          <aside class="inspector-panel" id="topo-inspector" aria-live="polite" aria-atomic="true">
             <div class="inspector-head">
-              <span class="chip chip-cyan" id="inspector-tag">Edge &amp; Ingress</span>
+              <span class="chip chip-primary" id="inspector-tag">Edge &amp; Ingress</span>
               <span class="inspector-id" id="inspector-id">layer/edge</span>
             </div>
-            <h3 id="inspector-title">OCI Load Balancer &amp; NGINX Ingress</h3>
+            <h3 id="inspector-title">Namecheap DNS, OCI LB &amp; NGINX Ingress</h3>
             <p id="inspector-desc">
-              External traffic enters through an Oracle Cloud public load balancer targeting pinned NGINX Ingress NodePorts. cert-manager automatically provisions and renews Let's Encrypt TLS certificates for every *.karamjitbrar.com host.
+              External traffic resolves via Namecheap DNS into an Oracle Cloud public load balancer targeting pinned NGINX Ingress NodePorts. cert-manager automatically provisions and renews Let's Encrypt TLS certificates for every *.karamjitbrar.com host.
             </p>
-            <ul class="inspector-list" id="inspector-list">
-              <li><span>DNS Provider</span><strong>Namecheap (*.karamjitbrar.com)</strong></li>
-              <li><span>Load Balancer</span><strong>OCI Flexible LB (HTTP/HTTPS)</strong></li>
-              <li><span>Ingress Controller</span><strong>ingress-nginx on workload=platform</strong></li>
-              <li><span>Certificates</span><strong>cert-manager + letsencrypt-prod</strong></li>
-            </ul>
+            <dl class="inspector-list" id="inspector-list">
+              <div class="inspector-row">
+                <dt>DNS Provider</dt>
+                <dd>Namecheap (*.karamjitbrar.com)</dd>
+              </div>
+              <div class="inspector-row">
+                <dt>Load Balancer</dt>
+                <dd>OCI Flexible LB (HTTP/HTTPS)</dd>
+              </div>
+              <div class="inspector-row">
+                <dt>Ingress Controller</dt>
+                <dd>ingress-nginx on workload=platform</dd>
+              </div>
+              <div class="inspector-row">
+                <dt>Certificates</dt>
+                <dd>cert-manager + letsencrypt-prod</dd>
+              </div>
+            </dl>
           </aside>
         </div>
       </div>
     </section>
 
-    <!-- LAUNCHPAD -->
-    <section class="section section-alt" id="launchpad" aria-labelledby="launchpad-title">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">02 / Service Directory</p>
-            <h2 id="launchpad-title">Cluster Launchpad</h2>
-          </div>
-          <div class="launchpad-controls">
-            <div class="search-wrap">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <circle cx="11" cy="11" r="7" />
-                <path d="M20 20l-3.5-3.5" />
-              </svg>
-              <input type="search" id="service-search" placeholder="Filter services... (press /)" aria-label="Filter services and repositories">
-            </div>
-            <div class="filter-tabs" role="tablist" aria-label="Filter by category">
-              <button type="button" class="tab active" data-filter="all" role="tab" aria-selected="true">All</button>
-              <button type="button" class="tab" data-filter="app" role="tab" aria-selected="false">Apps</button>
-              <button type="button" class="tab" data-filter="platform" role="tab" aria-selected="false">Platform</button>
-              <button type="button" class="tab" data-filter="repo" role="tab" aria-selected="false">Repos</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="card-grid" id="service-grid">
-          <!-- Apps -->
-          <a class="service-card" data-category="app" data-keywords="moment in motion momo django app sqlite gemini weather" href="https://momo.karamjitbrar.com" target="_blank" rel="noopener noreferrer">
-            <div class="card-top">
-              <div class="card-brand">
-                <img class="service-logo" src="assets/logos/momo.svg" alt="" width="40" height="40">
-                <span class="chip chip-emerald">App &middot; Django</span>
-              </div>
-              <span class="ext-arrow" aria-hidden="true">↗</span>
-            </div>
-            <h3>Moment in Motion</h3>
-            <p>Full-stack Django application deployed on <code>workload=apps</code>, calling the in-mesh Weather microservice with secrets synced via Bitwarden ESO.</p>
-            <div class="card-meta">
-              <span>ns: <code>momo</code></span>
-              <span>momo.karamjitbrar.com</span>
-            </div>
-          </a>
-
-          <a class="service-card" data-category="app" data-keywords="weather service flask microservice api mesh" href="https://weather.karamjitbrar.com" target="_blank" rel="noopener noreferrer">
-            <div class="card-top">
-              <div class="card-brand">
-                <img class="service-logo" src="assets/logos/weather.svg" alt="" width="40" height="40">
-                <span class="chip chip-emerald">Service &middot; Flask</span>
-              </div>
-              <span class="ext-arrow" aria-hidden="true">↗</span>
-            </div>
-            <h3>Weather Microservice</h3>
-            <p>Lightweight Flask service consumed internally by Moment in Motion over cluster DNS to exercise Istio service-to-service observability.</p>
-            <div class="card-meta">
-              <span>ns: <code>weather</code></span>
-              <span>weather.karamjitbrar.com</span>
-            </div>
-          </a>
-
-          <a class="service-card" data-category="app" data-keywords="home k8homepage cluster homepage nginx static" href="https://github.com/brar-karamjit/k8homepage" target="_blank" rel="noopener noreferrer">
-            <div class="card-top">
-              <div class="card-brand">
-                <img class="service-logo" src="assets/brand-logo.svg" alt="" width="40" height="40">
-                <span class="chip chip-emerald">App &middot; NGINX</span>
-              </div>
-              <span class="ext-arrow" aria-hidden="true">↗</span>
-            </div>
-            <h3>Cluster Homepage</h3>
-            <p>This landing page—packaged as a multi-arch <code>nginx:alpine</code> container in GHCR and auto-deployed by Argo CD into the <code>home</code> namespace.</p>
-            <div class="card-meta">
-              <span>ns: <code>home</code></span>
-              <span>k8s.karamjitbrar.com</span>
-            </div>
-          </a>
-
-          <!-- Platform Tools -->
-          <a class="service-card" data-category="platform" data-keywords="argocd argo cd gitops continuous delivery applicationset" href="https://argocd.karamjitbrar.com" target="_blank" rel="noopener noreferrer">
-            <div class="card-top">
-              <div class="card-brand">
-                <img class="service-logo" src="assets/logos/argocd.svg" alt="" width="40" height="40">
-                <span class="chip chip-cyan">Platform &middot; GitOps</span>
-              </div>
-              <span class="ext-arrow" aria-hidden="true">↗</span>
-            </div>
-            <h3>Argo CD</h3>
-            <p>Declarative GitOps controller running an <code>ApplicationSet</code> that discovers every folder under <code>argocd-apps/*</code> with prune and self-heal enabled.</p>
-            <div class="card-meta">
-              <span>ns: <code>argocd</code></span>
-              <span>argocd.karamjitbrar.com</span>
-            </div>
-          </a>
-
-          <a class="service-card" data-category="platform" data-keywords="grafana prometheus monitoring metrics dashboards observability" href="https://grafana.karamjitbrar.com" target="_blank" rel="noopener noreferrer">
-            <div class="card-top">
-              <div class="card-brand">
-                <img class="service-logo" src="assets/logos/grafana.svg" alt="" width="40" height="40">
-                <span class="chip chip-cyan">Platform &middot; Metrics</span>
-              </div>
-              <span class="ext-arrow" aria-hidden="true">↗</span>
-            </div>
-            <h3>Grafana</h3>
-            <p>Cluster, node, workload, and Istio telemetry dashboards powered by <code>kube-prometheus-stack</code> on the platform node.</p>
-            <div class="card-meta">
-              <span>ns: <code>monitor</code></span>
-              <span>grafana.karamjitbrar.com</span>
-            </div>
-          </a>
-
-          <a class="service-card" data-category="platform" data-keywords="kiali istio service mesh graph traffic telemetry" href="https://kiali.karamjitbrar.com" target="_blank" rel="noopener noreferrer">
-            <div class="card-top">
-              <div class="card-brand">
-                <img class="service-logo" src="assets/logos/kiali.svg" alt="" width="40" height="40">
-                <span class="chip chip-cyan">Platform &middot; Mesh</span>
-              </div>
-              <span class="ext-arrow" aria-hidden="true">↗</span>
-            </div>
-            <h3>Kiali</h3>
-            <p>Real-time Istio service mesh topology, mTLS status, and request traffic graphs secured with NGINX basic-auth synced from Bitwarden.</p>
-            <div class="card-meta">
-              <span>ns: <code>kiali</code></span>
-              <span>kiali.karamjitbrar.com</span>
-            </div>
-          </a>
-
-          <a class="service-card" data-category="platform" data-keywords="headlamp kubernetes dashboard ui pods cluster" href="https://headlamp.karamjitbrar.com" target="_blank" rel="noopener noreferrer">
-            <div class="card-top">
-              <div class="card-brand">
-                <img class="service-logo" src="assets/logos/headlamp.svg" alt="" width="40" height="40">
-                <span class="chip chip-cyan">Platform &middot; Cluster UI</span>
-              </div>
-              <span class="ext-arrow" aria-hidden="true">↗</span>
-            </div>
-            <h3>Headlamp</h3>
-            <p>Modern Kubernetes web UI for inspecting pods, events, namespaces, CRDs, and resource utilization across the cluster.</p>
-            <div class="card-meta">
-              <span>Access restricted</span>
-              <span>headlamp.karamjitbrar.com</span>
-            </div>
-          </a>
-
-          <!-- Repositories -->
-          <a class="service-card" data-category="repo" data-keywords="devops_tools kubernetes manifests helm argocd gitops repo" href="https://github.com/brar-karamjit/devops_tools" target="_blank" rel="noopener noreferrer">
-            <div class="card-top">
-              <div class="card-brand">
-                <img class="service-logo" src="assets/logos/github.svg" alt="" width="40" height="40">
-                <span class="chip chip-amber">Repo &middot; GitOps</span>
-              </div>
-              <span class="ext-arrow" aria-hidden="true">↗</span>
-            </div>
-            <h3>devops_tools</h3>
-            <p>Source of truth for Helm values, cert-manager, External Secrets, Istio, monitoring, and all <code>argocd-apps/*</code> manifests.</p>
-            <div class="card-meta">
-              <span>GitHub</span>
-              <span>brar-karamjit/devops_tools</span>
-            </div>
-          </a>
-
-          <a class="service-card" data-category="repo" data-keywords="oracle-infra terraform oci cloud vcn load balancer compute repo" href="https://github.com/brar-karamjit/oracle-infra" target="_blank" rel="noopener noreferrer">
-            <div class="card-top">
-              <div class="card-brand">
-                <img class="service-logo" src="assets/logos/terraform.svg" alt="" width="40" height="40">
-                <span class="chip chip-amber">Repo &middot; Terraform</span>
-              </div>
-              <span class="ext-arrow" aria-hidden="true">↗</span>
-            </div>
-            <h3>oracle-infra</h3>
-            <p>Terraform IaC provisioning the OCI VCN, public load balancer, and 3 Ampere A1.Flex nodes with automated k3s cloud-init bootstrap.</p>
-            <div class="card-meta">
-              <span>GitHub</span>
-              <span>brar-karamjit/oracle-infra</span>
-            </div>
-          </a>
-        </div>
-
-        <p class="empty-state" id="empty-state" hidden>No matching services found. Try clearing your filter or pressing <kbd>Esc</kbd>.</p>
-      </div>
-    </section>
-
     <!-- PLATFORM STACK -->
-    <section class="section" id="stack" aria-labelledby="stack-title">
+    <section class="section section-alt" id="stack" aria-labelledby="stack-title">
       <div class="container">
         <div class="section-head">
           <div>
             <p class="eyebrow">03 / Capabilities</p>
             <h2 id="stack-title">Platform Primitives</h2>
           </div>
-          <p class="section-sub">Production-inspired building blocks installed in deterministic bootstrap order.</p>
+          <p class="section-sub">Production-inspired building blocks installed in deterministic bootstrap order across the cluster.</p>
         </div>
 
         <div class="stack-grid">
           <article class="stack-card">
             <div class="stack-head">
               <div class="logo-pair">
-                <img src="assets/logos/nginx.svg" alt="NGINX logo" width="34" height="34">
-                <img src="assets/logos/certmanager.svg" alt="cert-manager logo" width="34" height="34">
+                <img src="assets/logos/nginx.svg" alt="" width="34" height="34">
+                <img src="assets/logos/certmanager.svg" alt="" width="34" height="34">
               </div>
-              <span class="stack-step">01</span>
+              <span class="stack-step">Layer 01</span>
             </div>
             <h3>Ingress &amp; Automated TLS</h3>
             <p><code>ingress-nginx</code> paired with <code>cert-manager</code> handles host-based routing and automated Let's Encrypt HTTP-01 certificate lifecycle across all subdomains.</p>
           </article>
+
           <article class="stack-card">
             <div class="stack-head">
               <div class="logo-pair">
-                <img src="assets/logos/bitwarden.svg" alt="Bitwarden logo" width="34" height="34">
+                <img src="assets/logos/bitwarden.svg" alt="" width="34" height="34">
               </div>
-              <span class="stack-step">02</span>
+              <span class="stack-step">Layer 02</span>
             </div>
             <h3>Zero Secrets in Git</h3>
             <p>External Secrets Operator connects over a TLS-secured Bitwarden SDK server via a shared <code>ClusterSecretStore</code>, hydrating Kubernetes Secrets on sync.</p>
           </article>
+
           <article class="stack-card">
             <div class="stack-head">
               <div class="logo-pair">
-                <img src="assets/logos/istio.svg" alt="Istio logo" width="34" height="34">
-                <img src="assets/logos/kiali.svg" alt="Kiali logo" width="34" height="34">
+                <img src="assets/logos/istio.svg" alt="" width="34" height="34">
+                <img src="assets/logos/kiali.svg" alt="" width="34" height="34">
               </div>
-              <span class="stack-step">03</span>
+              <span class="stack-step">Layer 03</span>
             </div>
             <h3>Istio Service Mesh</h3>
             <p>Sidecar telemetry and traffic control across application namespaces, visualized through Kiali and scraped natively by Prometheus CRDs.</p>
           </article>
+
           <article class="stack-card">
             <div class="stack-head">
               <div class="logo-pair">
-                <img src="assets/logos/prometheus.svg" alt="Prometheus logo" width="34" height="34">
-                <img src="assets/logos/grafana.svg" alt="Grafana logo" width="34" height="34">
+                <img src="assets/logos/prometheus.svg" alt="" width="34" height="34">
+                <img src="assets/logos/grafana.svg" alt="" width="34" height="34">
               </div>
-              <span class="stack-step">04</span>
+              <span class="stack-step">Layer 04</span>
             </div>
             <h3>Full-Stack Observability</h3>
             <p><code>kube-prometheus-stack</code> collects node, cluster, and mesh metrics with Grafana dashboards pinned to the dedicated platform worker.</p>
@@ -543,33 +785,35 @@ kiali-app     <span class="t-ok">Synced</span>        <span class="t-ok">Healthy
     </section>
 
     <!-- GITOPS FLOW -->
-    <section class="section section-alt" id="gitops" aria-labelledby="gitops-title">
+    <section class="section" id="gitops" aria-labelledby="gitops-title">
       <div class="container">
         <div class="section-head">
           <div>
             <p class="eyebrow">04 / Continuous Delivery</p>
             <h2 id="gitops-title">From Commit to Running Pod</h2>
           </div>
-          <p class="section-sub">How this homepage and cluster apps ship automatically without manual <code>kubectl apply</code>.</p>
+          <p class="section-sub">How this homepage and cluster workloads ship automatically without manual <code>kubectl apply</code>.</p>
         </div>
 
-        <figure class="arch-diagram-card">
-          <div class="arch-bar">
-            <div class="arch-bar-title">
+        <figure class="media-card">
+          <div class="media-bar">
+            <div class="media-bar-title">
               <img src="assets/logos/argocd.svg" alt="" width="20" height="20">
               <strong>Commit to Production &mdash; Delivery Flow</strong>
-              <span class="arch-pill">Code &rarr; Build &amp; Sync &rarr; Live</span>
+              <span class="media-pill">Code &rarr; Build &amp; Sync &rarr; Live</span>
             </div>
-            <div class="arch-bar-actions">
-              <button type="button" class="copy-btn" data-lightbox-open="gitops-lightbox" aria-label="Expand delivery flow visual">Expand</button>
-              <a class="copy-btn" href="assets/images/commit-to-prod.svg" target="_blank" rel="noopener noreferrer">Full SVG ↗</a>
+            <div class="media-bar-actions">
+              <button type="button" class="action-chip" data-lightbox-open="gitops-lightbox">Expand</button>
+              <a class="action-chip" href="assets/images/commit-to-prod.svg" target="_blank" rel="noopener noreferrer">
+                Full SVG <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in new tab)</span>
+              </a>
             </div>
           </div>
-          <button type="button" class="arch-img-btn" data-lightbox-open="gitops-lightbox" aria-label="Click to view full-screen Commit to Production visual">
+          <button type="button" class="media-img-btn" data-lightbox-open="gitops-lightbox" aria-label="Expand full-screen Commit to Production delivery flow">
             <img
               src="assets/images/commit-to-prod.svg"
-              alt="Artistic dark-mode delivery flow graphic showing Code branching smoothly into Build and GHCR Registry where k3s pulls the image, and Argo CD Reconcile syncing manifests, converging into OCI k3s Live applications"
-              class="arch-img"
+              alt="Delivery flow diagram showing Code branching into Build and GHCR Registry where k3s pulls the image, and Argo CD Reconcile syncing manifests, converging into OCI k3s Live applications"
+              class="media-img"
               width="1600"
               height="740"
               loading="lazy"
@@ -577,49 +821,51 @@ kiali-app     <span class="t-ok">Synced</span>        <span class="t-ok">Healthy
           </button>
         </figure>
 
-        <dialog class="lightbox-dialog" id="gitops-lightbox" aria-label="Full-size Commit to Production visual">
+        <dialog class="lightbox-dialog" id="gitops-lightbox" aria-modal="true" aria-labelledby="gitops-lightbox-title">
           <div class="lightbox-head">
-            <span>Commit to Production &mdash; Declarative Delivery Flow (Vector SVG)</span>
-            <button type="button" class="copy-btn" data-lightbox-close="gitops-lightbox" aria-label="Close full-size visual">Close &times;</button>
+            <h2 class="lightbox-title" id="gitops-lightbox-title">Commit to Production &mdash; Declarative Delivery Flow</h2>
+            <button type="button" class="action-chip" data-lightbox-close="gitops-lightbox" aria-label="Close delivery flow diagram">Close &times;</button>
           </div>
-          <img
-            src="assets/images/commit-to-prod.svg"
-            alt="Full-size Commit to Production delivery flow visual"
-            class="lightbox-img"
-          >
+          <div class="lightbox-body">
+            <img
+              src="assets/images/commit-to-prod.svg"
+              alt="Full-size Commit to Production delivery flow visual"
+              class="lightbox-img"
+            >
+          </div>
         </dialog>
 
         <ol class="pipeline">
           <li class="pipeline-step">
             <div class="pipe-top">
               <img src="assets/logos/github.svg" alt="" width="30" height="30">
-              <span class="pipe-num">01</span>
+              <span class="pipe-num">Step 01</span>
             </div>
-            <h4>Git Push</h4>
+            <h3>Git Push</h3>
             <p>Code changes land on <code>main</code> in an app repo like <code>k8homepage</code> or <code>moment_in_motion</code>.</p>
           </li>
           <li class="pipeline-step">
             <div class="pipe-top">
               <img src="assets/logos/docker.svg" alt="" width="30" height="30">
-              <span class="pipe-num">02</span>
+              <span class="pipe-num">Step 02</span>
             </div>
-            <h4>GitHub Actions</h4>
+            <h3>GitHub Actions</h3>
             <p>Docker Buildx compiles a multi-arch image (<code>linux/amd64</code> &amp; <code>linux/arm64</code>) with GHA layer caching.</p>
           </li>
           <li class="pipeline-step">
             <div class="pipe-top">
               <img src="assets/logos/argocd.svg" alt="" width="30" height="30">
-              <span class="pipe-num">03</span>
+              <span class="pipe-num">Step 03</span>
             </div>
-            <h4>GHCR &amp; Argo CD</h4>
+            <h3>GHCR &amp; Argo CD</h3>
             <p>Tagged with commit SHA and <code>latest</code> in <code>ghcr.io/brar-karamjit/*</code>; Argo CD reconciles <code>argocd-apps/*</code>.</p>
           </li>
           <li class="pipeline-step">
             <div class="pipe-top">
               <img src="assets/logos/kubernetes.svg" alt="" width="30" height="30">
-              <span class="pipe-num">04</span>
+              <span class="pipe-num">Step 04</span>
             </div>
-            <h4>Live in Cluster</h4>
+            <h3>Live in Cluster</h3>
             <p>k3s rolls out healthy pods on <code>worker2</code> with automated TLS via cert-manager and mesh telemetry via Istio.</p>
           </li>
         </ol>
@@ -633,12 +879,12 @@ kiali-app     <span class="t-ok">Synced</span>        <span class="t-ok">Healthy
         <img src="assets/brand-logo.svg" alt="" width="24" height="24">
         <span><strong>Karamjit Brar</strong> &middot; Personal Kubernetes Homelab on Oracle Cloud</span>
       </div>
-      <div class="footer-links">
-        <a href="https://karamjitbrar.com" target="_blank" rel="noopener noreferrer">Portfolio</a>
-        <a href="https://github.com/brar-karamjit/k8homepage" target="_blank" rel="noopener noreferrer">Homepage Source</a>
-        <a href="https://github.com/brar-karamjit/devops_tools" target="_blank" rel="noopener noreferrer">devops_tools</a>
-        <a href="https://github.com/brar-karamjit/oracle-infra" target="_blank" rel="noopener noreferrer">oracle-infra</a>
-      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="https://karamjitbrar.com" target="_blank" rel="noopener noreferrer">Portfolio<span class="sr-only"> (opens in new tab)</span></a>
+        <a href="https://github.com/brar-karamjit/k8homepage" target="_blank" rel="noopener noreferrer">Homepage Source<span class="sr-only"> (opens in new tab)</span></a>
+        <a href="https://github.com/brar-karamjit/devops_tools" target="_blank" rel="noopener noreferrer">devops_tools<span class="sr-only"> (opens in new tab)</span></a>
+        <a href="https://github.com/brar-karamjit/oracle-infra" target="_blank" rel="noopener noreferrer">oracle-infra<span class="sr-only"> (opens in new tab)</span></a>
+      </nav>
     </div>
   </footer>
 
