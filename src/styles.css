@@ -218,7 +218,6 @@ kbd {
 }
 
 p code,
-.terminal-foot code,
 .meta-ns code {
   background: var(--bg-code);
   border: 1px solid var(--border-subtle);
@@ -695,40 +694,6 @@ kbd {
   object-fit: cover;
 }
 
-.art-legend {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-2);
-  padding: var(--space-3) var(--space-4);
-  background: var(--bg-surface);
-  border-top: 1px solid var(--border-subtle);
-}
-
-.legend-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-sm);
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-subtle);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--text-secondary);
-}
-
-.dot {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: var(--radius-full);
-  flex-shrink: 0;
-}
-
-.dot-primary { background: var(--accent-primary); }
-.dot-info { background: var(--accent-infra); }
-.dot-success { background: var(--accent-success); }
-
 .terminal-body {
   padding: var(--space-5);
   background: var(--term-bg);
@@ -751,33 +716,6 @@ kbd {
 .t-ok { color: var(--term-ok); }
 .t-cyan { color: var(--term-cyan); }
 .t-emerald { color: var(--term-emerald); }
-
-.terminal-foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-  padding: var(--space-3) var(--space-4);
-  background: var(--bg-subtle);
-  border-top: 1px solid var(--border-subtle);
-  font-size: var(--text-xs);
-  color: var(--text-muted);
-}
-
-.terminal-image {
-  overflow-wrap: anywhere;
-}
-
-.badge-mono {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  font-weight: 600;
-  padding: 0.125rem var(--space-2);
-  border-radius: var(--radius-sm);
-  background: var(--accent-success-tint);
-  color: var(--accent-success);
-}
 
 /* Tech Stack Ribbon */
 .tech-ribbon {
