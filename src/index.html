@@ -249,7 +249,7 @@ kiali-app     <span class="t-ok">Synced</span>        <span class="t-ok">Healthy
             <p class="eyebrow">01 / Architecture</p>
             <h2 id="topology-title">Cluster Architecture &amp; Topology</h2>
           </div>
-          <p class="section-sub">Traffic flows from Namecheap DNS through the OCI Load Balancer into the k3s cluster. Select any layer or node below to inspect its configuration.</p>
+          <p class="section-sub">Traffic flows through Cloudflare DNS (delegated from Namecheap) and the OCI Flexible Load Balancer into the k3s cluster. Select any layer or node below to inspect its configuration.</p>
         </div>
 
         <figure class="media-card">
@@ -257,7 +257,7 @@ kiali-app     <span class="t-ok">Synced</span>        <span class="t-ok">Healthy
             <div class="media-bar-title">
               <img src="assets/logos/kubernetes.svg" alt="" width="20" height="20">
               <strong>K8 Cluster Architecture</strong>
-              <span class="media-pill">Namecheap DNS &rarr; OCI LB &rarr; k3s</span>
+              <span class="media-pill">Cloudflare DNS &rarr; OCI Flexible LB &rarr; k3s</span>
             </div>
             <div class="media-bar-actions">
               <button type="button" class="action-chip" data-lightbox-open="arch-lightbox">Expand</button>
@@ -269,7 +269,7 @@ kiali-app     <span class="t-ok">Synced</span>        <span class="t-ok">Healthy
           <button type="button" class="media-img-btn" data-lightbox-open="arch-lightbox" aria-label="Expand full-screen cluster architecture diagram">
             <img
               src="assets/images/k8-cluster-architecture.png"
-              alt="Architecture diagram of the Kubernetes cluster showing Users reaching k8s.karamjitbrar.com via Namecheap DNS and OCI Load Balancer into NGINX Ingress across Worker1, Master, and Worker2 with Argo CD, Istio, Prometheus, Grafana, Kiali, Bitwarden, Home, momo, and Weather pods"
+              alt="Architecture diagram of the Kubernetes cluster showing Users reaching k8s.karamjitbrar.com via Cloudflare DNS (delegated from Namecheap Domain Registrar) and OCI Flexible Load Balancer into NGINX Ingress across Worker1, Master, and Worker2 with Argo CD, Istio, Prometheus, Grafana, Kiali, Bitwarden, Home, momo, and Weather pods"
               class="media-img"
               width="5804"
               height="3300"
@@ -359,14 +359,14 @@ kiali-app     <span class="t-ok">Synced</span>        <span class="t-ok">Healthy
               <span class="chip chip-primary" id="inspector-tag">Edge &amp; Ingress</span>
               <span class="inspector-id" id="inspector-id">layer/edge</span>
             </div>
-            <h3 id="inspector-title">Namecheap DNS, OCI LB &amp; NGINX Ingress</h3>
+            <h3 id="inspector-title">Cloudflare DNS, OCI Flexible LB &amp; NGINX Ingress</h3>
             <p id="inspector-desc">
-              External traffic resolves via Namecheap DNS into an Oracle Cloud public load balancer targeting pinned NGINX Ingress NodePorts. cert-manager automatically provisions and renews Let's Encrypt TLS certificates for every *.karamjitbrar.com host.
+              External traffic resolves via Cloudflare DNS (with NS delegation from Namecheap) into an Oracle Cloud public Flexible Load Balancer targeting pinned NGINX Ingress NodePorts. cert-manager automatically provisions and renews Let's Encrypt TLS certificates for every *.karamjitbrar.com host.
             </p>
             <dl class="inspector-list" id="inspector-list">
               <div class="inspector-row">
                 <dt>DNS Provider</dt>
-                <dd>Namecheap (*.karamjitbrar.com)</dd>
+                <dd>Cloudflare DNS (delegated from Namecheap)</dd>
               </div>
               <div class="inspector-row">
                 <dt>Load Balancer</dt>

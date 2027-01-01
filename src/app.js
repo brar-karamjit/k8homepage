@@ -341,10 +341,10 @@
         tag: 'Edge & Ingress',
         chipClass: 'chip-primary',
         id: 'layer/edge',
-        title: 'Namecheap DNS, OCI LB & NGINX Ingress',
-        desc: "External traffic resolves via Namecheap DNS into an Oracle Cloud public load balancer targeting pinned NGINX Ingress NodePorts. cert-manager automatically provisions and renews Let's Encrypt TLS certificates for every *.karamjitbrar.com host.",
+        title: 'Cloudflare DNS, OCI Flexible LB & NGINX Ingress',
+        desc: "External traffic resolves via Cloudflare DNS (with NS delegation from Namecheap) into an Oracle Cloud public Flexible Load Balancer targeting pinned NGINX Ingress NodePorts. cert-manager automatically provisions and renews Let's Encrypt TLS certificates for every *.karamjitbrar.com host.",
         details: [
-          ['DNS Provider', 'Namecheap (*.karamjitbrar.com)'],
+          ['DNS Provider', 'Cloudflare DNS (delegated from Namecheap)'],
           ['Load Balancer', 'OCI Flexible LB (HTTP/HTTPS)'],
           ['Ingress Controller', 'ingress-nginx on workload=platform'],
           ['Certificates', 'cert-manager + letsencrypt-prod']
